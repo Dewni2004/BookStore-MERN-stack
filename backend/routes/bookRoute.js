@@ -1,10 +1,10 @@
 import express from 'express';
-import {Book} from '../models/bookmodel.js';
+import {Book} from '../models/bookModel.js';
 
 const router = express.Router();
 
 // Route for Save a new Book
-router.post('/add', async (request, response) => {
+router.post('/', async (request, response) => {
     try{
       if(
         !request.body.title ||
@@ -26,9 +26,10 @@ router.post('/add', async (request, response) => {
       return response.status(201).send(book);
     } catch (error){
      console.log(error.message);
-     response.status(500).send({message:error.message});
-    } 
-});
+         response.status(500).send({message:error.message});
+        } 
+    });
+
 
 // Route for Get All Books frm database
 router.get('/all', async (request, response) => {
